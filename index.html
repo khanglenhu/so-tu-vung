@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ từ Anh Pháp</title>
+<meta name="claude:search" content="Ứng dụng học từ vựng tiếng Anh (TOEIC) và tiếng Pháp (B1) cho người Việt: lật thẻ theo lặp lại ngắt quãng, trắc nghiệm A B C D, bảng từ song ngữ, phát âm và thêm từ riêng. Giao diện gợi phiếu trả lời bài thi. English and French vocabulary flashcards.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#14213d;--mut:#5b6780;--line:#c5cfe0;--hi:#ffd84d;--ok:#137a4b;--no:#b3263e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1626;--card:#19233a;--ink:#eef2ff;--mut:#9ca8c4;--line:#36445f;--hi:#8a6d00;--ok:#5fd39b;--no:#ff8a9c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1626;--card:#19233a;--ink:#eef2ff;--mut:#9ca8c4;--line:#36445f;--hi:#8a6d00;--ok:#5fd39b;--no:#ff8a9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}h1{margin:0;font-size:1.6rem;font-weight:800}
+p{margin:.4rem 0}.mut{color:var(--mut);font-size:.9rem}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin:.6rem 0}
+#dots i{width:11px;height:17px;border:1.5px solid var(--mut);border-radius:9px}
+#dots i.a{background:linear-gradient(to top,var(--ink) 50%,transparent 50%)}#dots i.b{background:var(--ink)}
+button,input{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:.65rem .9rem}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav,.row{display:flex;gap:.5rem}nav{margin:.8rem 0}nav button,.row button{flex:1}
+nav [aria-current=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1.4rem;text-align:center;min-height:17rem;margin-bottom:.7rem}
+.word{font-size:2.2rem;font-weight:800;overflow-wrap:anywhere}.vi{font-size:1.4rem;background:linear-gradient(transparent 55%,var(--hi) 55%);display:inline}
+.w2{font-size:1.45rem;font-weight:800;margin:.3rem 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}.two>div{min-width:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.6rem}th,td{border-bottom:1px solid var(--line);padding:.5rem .3rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.opt{display:flex;gap:.7rem;width:100%;text-align:left;margin:.4rem 0;align-items:center}
+.opt b{flex:none;width:1.7rem;height:1.9rem;display:grid;place-items:center;border:1.5px solid;border-radius:50%}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.no{border-color:var(--no);color:var(--no)}.opt.ok b,.opt.no b{background:currentColor}
+input{width:100%;margin:.25rem 0}.item{border-bottom:1px solid var(--line);padding:.6rem 0}.item button{padding:.2rem .6rem;font-size:.85rem}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</head>
+<body>
+<main>
+<h1>Sổ từ Anh Pháp</h1>
+<p id="stat" class="mut"></p>
+<div id="dots" aria-hidden="true"></div>
+<nav><button data-v="learn">Lật thẻ</button><button data-v="quiz">Trắc nghiệm</button><button data-v="list">Kho từ</button></nav>
+
+<section id="view"></section>
+<p id="note" class="mut" role="status">Đang tải tiến độ…</p>
+</main>
+<script>
+const SEED=`#Văn phòng
+agenda|n|chương trình họp|ordre du jour|The first item on the agenda is sales.
+deadline|n|hạn chót|date limite|We must meet the Friday deadline.
+attach|v|đính kèm|joindre|Please attach your report to the email.
+colleague|n|đồng nghiệp|collègue|A colleague will cover my shift.
+postpone|v|hoãn lại|reporter|They postponed the meeting until Monday.
+supplies|n|văn phòng phẩm, vật tư|fournitures|We need to order more office supplies.
+#Nhân sự
+applicant|n|người nộp đơn|postulant|Each applicant must submit a résumé.
+hire|v|tuyển dụng|embaucher|The firm plans to hire ten engineers.
+promotion|n|sự thăng chức|promotion|She received a promotion last month.
+benefits|n|phúc lợi|avantages sociaux|The job offers excellent benefits.
+retire|v|nghỉ hưu|prendre sa retraite|Mr. Lee will retire in June.
+candidate|n|ứng viên|candidat|We interviewed three candidates.
+#Tài chính
+invoice|n|hóa đơn|facture|The invoice is due in 30 days.
+budget|n|ngân sách|budget|The project is within budget.
+revenue|n|doanh thu|chiffre d’affaires|Revenue rose by 8 percent.
+expense|n|chi phí|dépense|Travel expenses will be repaid.
+refund|n|tiền hoàn lại|remboursement|You can request a full refund.
+estimate|n|bản ước tính, báo giá|devis|The contractor sent us an estimate.
+#Du lịch
+itinerary|n|lịch trình|itinéraire|Here is your travel itinerary.
+reservation|n|sự đặt chỗ|réservation|I have a reservation for two.
+departure|n|sự khởi hành|départ|Check the departure time.
+accommodate|v|đáp ứng, có đủ chỗ cho|accueillir|The room can accommodate 50 people.
+delay|n|sự chậm trễ|retard|The flight has a two-hour delay.
+luggage|n|hành lý|bagages|Do not leave your luggage unattended.
+#Mua bán
+warranty|n|bảo hành|garantie|The printer has a one-year warranty.
+inventory|n|hàng tồn kho|stock|The store checks its inventory weekly.
+shipment|n|lô hàng|expédition|Your shipment will arrive tomorrow.
+purchase|v|mua|acheter|You can purchase tickets online.
+discount|n|giảm giá|remise|Members get a 10 percent discount.
+complaint|n|lời phàn nàn|réclamation|We received a customer complaint.`;
+const $=s=>document.querySelector(s),I=[0,1,3,7,14,30],F=['en','pos','vi','fr','ex','fex'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let topic,W=[];
+SEED.split('\n').forEach(l=>{if(l[0]=='#')return topic=l.slice(1);const w={box:0,due:0,fbox:0,fdue:0,topic};l.split('|').forEach((v,i)=>w[F[i]]=v);w.id=w.en;W.push(w)});
+const FX=`l’ordre du jour (m.)|Le premier point à l’ordre du jour est la vente.
+la date limite|Il faut respecter la date limite de vendredi.
+joindre|Veuillez joindre votre rapport au courriel.
+le/la collègue|Un collègue va me remplacer.
+reporter|Ils ont reporté la réunion à lundi.
+les fournitures (f.)|Nous devons commander des fournitures de bureau.
+le postulant|Chaque postulant doit envoyer un CV.
+embaucher|L’entreprise veut embaucher dix ingénieurs.
+la promotion|Elle a obtenu une promotion le mois dernier.
+les avantages sociaux (m.)|Ce poste offre d’excellents avantages sociaux.
+prendre sa retraite|M. Lee prendra sa retraite en juin.
+le candidat|Nous avons reçu trois candidats en entretien.
+la facture|La facture est à régler sous 30 jours.
+le budget|Le projet respecte le budget.
+le chiffre d’affaires|Le chiffre d’affaires a augmenté de 8 %.
+la dépense|Les dépenses de voyage seront remboursées.
+le remboursement|Vous pouvez demander un remboursement complet.
+le devis|L’entrepreneur nous a envoyé un devis.
+l’itinéraire (m.)|Voici votre itinéraire de voyage.
+la réservation|J’ai une réservation pour deux personnes.
+le départ|Vérifiez l’heure du départ.
+accueillir|La salle peut accueillir 50 personnes.
+le retard|Le vol a deux heures de retard.
+les bagages (m.)|Ne laissez pas vos bagages sans surveillance.
+la garantie|L’imprimante a une garantie d’un an.
+le stock|Le magasin vérifie son stock chaque semaine.
+l’expédition (f.)|Votre expédition arrivera demain.
+acheter|Vous pouvez acheter les billets en ligne.
+la remise|Les membres ont une remise de 10 %.
+la réclamation|Nous avons reçu une réclamation d’un client.`;
+FX.split('\n').forEach((l,i)=>[W[i].fr,W[i].fex]=l.split('|'));
+const MORE=`#Hợp đồng & pháp lý
+contract|le contrat|hợp đồng|Sign the contract.|Signez le contrat.
+agreement|l’accord (m.)|thỏa thuận|We reached an agreement.|Nous avons trouvé un accord.
+clause|la clause|điều khoản|Read this clause carefully.|Lisez bien cette clause.
+signature|la signature|chữ ký|Your signature is required.|Votre signature est requise.
+negotiate|négocier|đàm phán|We can negotiate the price.|Nous pouvons négocier le prix.
+renew|renouveler|gia hạn|Renew your license.|Renouvelez votre permis.
+cancel|annuler|hủy bỏ|I must cancel my order.|Je dois annuler ma commande.
+terminate|résilier|chấm dứt (hợp đồng)|They terminated the lease.|Ils ont résilié le bail.
+comply|se conformer|tuân thủ|You must comply with the rules.|Vous devez vous conformer aux règles.
+obligation|l’obligation (f.)|nghĩa vụ|You have no obligation.|Vous n’avez aucune obligation.
+regulation|le règlement|quy định|New safety regulations apply.|Un nouveau règlement de sécurité s’applique.
+liability|la responsabilité|trách nhiệm pháp lý|The firm accepts liability.|L’entreprise assume la responsabilité.
+provision|la disposition|điều khoản quy định|The contract has a special provision.|Le contrat contient une disposition spéciale.
+valid|valable|có hiệu lực|The ticket is valid today.|Le billet est valable aujourd’hui.
+expire|expirer|hết hạn|My passport expires soon.|Mon passeport expire bientôt.
+#Họp & giao tiếp
+meeting|la réunion|cuộc họp|The meeting starts at nine.|La réunion commence à neuf heures.
+attend|assister à|tham dự|Please attend the workshop.|Veuillez assister à l’atelier.
+confirm|confirmer|xác nhận|Please confirm your attendance.|Veuillez confirmer votre présence.
+announce|annoncer|thông báo|They announced the results.|Ils ont annoncé les résultats.
+proposal|la proposition|đề xuất|I accept your proposal.|J’accepte votre proposition.
+feedback|les retours (m.)|ý kiến phản hồi|Thank you for your feedback.|Merci pour vos retours.
+minutes|le compte rendu|biên bản họp|Who will take the minutes?|Qui rédigera le compte rendu ?
+conference|la conférence|hội nghị|She spoke at the conference.|Elle a parlé à la conférence.
+schedule|programmer|lên lịch|Let’s schedule a call.|Programmons un appel.
+reply|répondre|trả lời|Please reply by Monday.|Veuillez répondre avant lundi.
+forward|transférer|chuyển tiếp|Forward me the email.|Transférez-moi le courriel.
+inquiry|la demande de renseignements|yêu cầu thông tin|We received your inquiry.|Nous avons reçu votre demande de renseignements.
+notify|informer|báo cho biết|We will notify you soon.|Nous vous informerons bientôt.
+discuss|discuter de|thảo luận|Let’s discuss the plan.|Discutons du projet.
+summary|le résumé|bản tóm tắt|Send me a summary.|Envoyez-moi un résumé.
+#Tuyển dụng & đào tạo
+interview|l’entretien (m.)|buổi phỏng vấn|The interview went well.|L’entretien s’est bien passé.
+position|le poste|vị trí công việc|The position is still open.|Le poste est toujours libre.
+qualification|la qualification|bằng cấp, năng lực|She has the right qualifications.|Elle a les qualifications requises.
+experience|l’expérience (f.)|kinh nghiệm|Experience is preferred.|L’expérience est souhaitée.
+skill|la compétence|kỹ năng|Communication is a key skill.|La communication est une compétence clé.
+training|la formation|đào tạo|New staff receive training.|Les nouveaux reçoivent une formation.
+salary|le salaire|lương|The salary is negotiable.|Le salaire est négociable.
+employee|l’employé (m.)|nhân viên|Every employee has a badge.|Chaque employé a un badge.
+employer|l’employeur (m.)|người sử dụng lao động|Ask your employer.|Demandez à votre employeur.
+resign|démissionner|từ chức|He resigned last week.|Il a démissionné la semaine dernière.
+recruit|recruter|chiêu mộ|We are recruiting drivers.|Nous recrutons des chauffeurs.
+intern|le stagiaire|thực tập sinh|The intern starts today.|Le stagiaire commence aujourd’hui.
+shift|le service|ca làm việc|I work the night shift.|Je fais le service de nuit.
+overtime|les heures supplémentaires (f.)|giờ làm thêm|Overtime is paid.|Les heures supplémentaires sont payées.
+evaluation|l’évaluation (f.)|đánh giá|The annual evaluation is tomorrow.|L’évaluation annuelle est demain.
+#Ngân hàng & kế toán
+account|le compte|tài khoản|Open a bank account.|Ouvrez un compte bancaire.
+deposit|le dépôt|tiền gửi, tiền cọc|A deposit is required.|Un dépôt est exigé.
+withdraw|retirer|rút tiền|I need to withdraw cash.|Je dois retirer des espèces.
+loan|le prêt|khoản vay|They applied for a loan.|Ils ont demandé un prêt.
+interest|les intérêts (m.)|tiền lãi|The loan has low interest.|Le prêt a des intérêts faibles.
+profit|le bénéfice|lợi nhuận|Profits doubled this year.|Les bénéfices ont doublé cette année.
+loss|la perte|khoản lỗ|The company reported a loss.|L’entreprise a déclaré une perte.
+tax|l’impôt (m.)|thuế|We pay tax every year.|Nous payons des impôts chaque année.
+audit|l’audit (m.)|kiểm toán|The audit is next month.|L’audit a lieu le mois prochain.
+receipt|le reçu|biên lai|Keep your receipt.|Gardez votre reçu.
+transaction|la transaction|giao dịch|The transaction is complete.|La transaction est terminée.
+balance|le solde|số dư|Check your balance.|Vérifiez votre solde.
+fee|les frais (m.)|phí|There is no entry fee.|Il n’y a pas de frais d’entrée.
+investment|l’investissement (m.)|khoản đầu tư|It is a safe investment.|C’est un investissement sûr.
+reimburse|rembourser|hoàn trả chi phí|We will reimburse you.|Nous vous rembourserons.
+#Marketing & bán hàng
+customer|le client|khách hàng|The customer is waiting.|Le client attend.
+advertisement|la publicité|quảng cáo|I saw your advertisement.|J’ai vu votre publicité.
+campaign|la campagne|chiến dịch|The campaign was successful.|La campagne a réussi.
+launch|lancer|ra mắt|We launch the product Friday.|Nous lançons le produit vendredi.
+survey|le sondage|khảo sát|Please complete the survey.|Veuillez remplir le sondage.
+brand|la marque|thương hiệu|It is a popular brand.|C’est une marque populaire.
+market|le marché|thị trường|The market is growing.|Le marché est en croissance.
+competitor|le concurrent|đối thủ cạnh tranh|Our competitor lowered prices.|Notre concurrent a baissé ses prix.
+demand|la demande|nhu cầu|Demand is very high.|La demande est très forte.
+offer|l’offre (f.)|ưu đãi, đề nghị|This offer ends today.|Cette offre se termine aujourd’hui.
+retailer|le détaillant|nhà bán lẻ|The retailer opened a new store.|Le détaillant a ouvert un nouveau magasin.
+wholesale|la vente en gros|bán sỉ|They sell wholesale.|Ils font de la vente en gros.
+sample|l’échantillon (m.)|hàng mẫu|Try a free sample.|Essayez un échantillon gratuit.
+subscribe|s’abonner|đăng ký dài hạn|Subscribe to our newsletter.|Abonnez-vous à notre lettre.
+promote|promouvoir|quảng bá|We promote local products.|Nous faisons la promotion des produits locaux.
+#Sản xuất & kho vận
+manufacture|fabriquer|sản xuất|They manufacture car parts.|Ils fabriquent des pièces auto.
+factory|l’usine (f.)|nhà máy|The factory is closed.|L’usine est fermée.
+warehouse|l’entrepôt (m.)|nhà kho|Store it in the warehouse.|Stockez-le dans l’entrepôt.
+equipment|l’équipement (m.)|thiết bị|The equipment is new.|L’équipement est neuf.
+assemble|assembler|lắp ráp|Assemble the chair here.|Assemblez la chaise ici.
+inspect|inspecter|kiểm tra|Inspect every package.|Inspectez chaque colis.
+defective|défectueux|bị lỗi|This item is defective.|Cet article est défectueux.
+supplier|le fournisseur|nhà cung cấp|Call our supplier.|Appelez notre fournisseur.
+deliver|livrer|giao hàng|We deliver on Saturdays.|Nous livrons le samedi.
+order|la commande|đơn hàng|Your order is ready.|Votre commande est prête.
+package|le colis|bưu kiện|A package has arrived.|Un colis est arrivé.
+cargo|la cargaison|hàng hóa vận chuyển|The ship carries cargo.|Le navire transporte une cargaison.
+capacity|la capacité|công suất, sức chứa|The plant is at full capacity.|L’usine est à pleine capacité.
+efficient|efficace|hiệu quả|This method is efficient.|Cette méthode est efficace.
+maintenance|l’entretien (m.)|bảo trì|The lift needs maintenance.|L’ascenseur a besoin d’entretien.
+#Du lịch & khách sạn
+flight|le vol|chuyến bay|My flight is on time.|Mon vol est à l’heure.
+boarding|l’embarquement (m.)|lên máy bay|Boarding starts now.|L’embarquement commence maintenant.
+arrival|l’arrivée (f.)|sự đến nơi|Call me on arrival.|Appelez-moi à votre arrivée.
+fare|le tarif|giá vé|The bus fare is cheap.|Le tarif du bus est bas.
+aisle|l’allée (f.)|lối đi giữa|I want an aisle seat.|Je voudrais une place côté allée.
+customs|la douane|hải quan|We cleared customs.|Nous avons passé la douane.
+book|réserver|đặt trước|Book a room early.|Réservez une chambre tôt.
+vacancy|la chambre libre|phòng trống|The hotel has no vacancy.|L’hôtel n’a pas de chambre libre.
+amenities|les équipements (m.)|tiện nghi|The amenities are excellent.|Les équipements sont excellents.
+commute|le trajet quotidien|đi lại đi làm|My commute is long.|Mon trajet quotidien est long.
+vehicle|le véhicule|xe cộ|Move your vehicle.|Déplacez votre véhicule.
+detour|la déviation|đường vòng|Follow the detour.|Suivez la déviation.
+destination|la destination|điểm đến|We reached our destination.|Nous sommes arrivés à destination.
+passenger|le passager|hành khách|Passengers must wait here.|Les passagers doivent attendre ici.
+banquet|le banquet|tiệc lớn|The banquet is at seven.|Le banquet est à sept heures.
+#Công nghệ & văn phòng
+device|l’appareil (m.)|thiết bị điện tử|Charge your device.|Chargez votre appareil.
+software|le logiciel|phần mềm|Install the software.|Installez le logiciel.
+update|mettre à jour|cập nhật|Update your password.|Mettez à jour votre mot de passe.
+install|installer|cài đặt, lắp đặt|They installed new printers.|Ils ont installé de nouvelles imprimantes.
+access|l’accès (m.)|quyền truy cập|I have no access.|Je n’ai pas accès.
+database|la base de données|cơ sở dữ liệu|Search the database.|Cherchez dans la base de données.
+file|le fichier|tệp|Save the file.|Enregistrez le fichier.
+document|le document|tài liệu|Print the document.|Imprimez le document.
+printer|l’imprimante (f.)|máy in|The printer is broken.|L’imprimante est en panne.
+repair|réparer|sửa chữa|Can you repair it?|Pouvez-vous le réparer ?
+download|télécharger|tải xuống|Download the form.|Téléchargez le formulaire.
+backup|la sauvegarde|bản sao lưu|Make a backup daily.|Faites une sauvegarde chaque jour.
+network|le réseau|mạng lưới|The network is down.|Le réseau est en panne.
+stationery|la papeterie|đồ dùng văn phòng|Order more stationery.|Commandez de la papeterie.
+extension|le poste téléphonique|số máy nhánh|Dial extension 204.|Composez le poste 204.
+#Quản lý & công ty
+headquarters|le siège|trụ sở chính|Our headquarters is in Paris.|Notre siège est à Paris.
+branch|la succursale|chi nhánh|Visit our nearest branch.|Visitez la succursale la plus proche.
+department|le service|phòng ban|She heads the sales department.|Elle dirige le service commercial.
+supervisor|le superviseur|người giám sát|Ask your supervisor.|Demandez à votre superviseur.
+executive|le cadre dirigeant|giám đốc điều hành|The executive approved it.|Le cadre dirigeant l’a approuvé.
+approve|approuver|phê duyệt|The board approved the plan.|Le conseil a approuvé le projet.
+implement|mettre en œuvre|triển khai|We will implement the policy.|Nous mettrons en œuvre la politique.
+policy|la politique|chính sách|Check the return policy.|Consultez la politique de retour.
+objective|l’objectif (m.)|mục tiêu|Our objective is clear.|Notre objectif est clair.
+performance|la performance|hiệu suất|Sales performance improved.|La performance commerciale s’est améliorée.
+merger|la fusion|sáp nhập|The merger was announced.|La fusion a été annoncée.
+expand|s’agrandir|mở rộng|The company plans to expand.|L’entreprise compte s’agrandir.
+assign|attribuer|phân công|I will assign the task.|J’attribuerai la tâche.
+authorize|autoriser|cho phép, ủy quyền|Who authorized this payment?|Qui a autorisé ce paiement ?
+strategy|la stratégie|chiến lược|We need a new strategy.|Il nous faut une nouvelle stratégie.
+#Nhà cửa & cơ sở
+lease|le bail|hợp đồng thuê|The lease lasts two years.|Le bail dure deux ans.
+tenant|le locataire|người thuê|The tenant moved out.|Le locataire est parti.
+landlord|le propriétaire|chủ nhà cho thuê|Call the landlord.|Appelez le propriétaire.
+rent|le loyer|tiền thuê|The rent is due.|Le loyer est à payer.
+property|la propriété|bất động sản, tài sản|This property is for sale.|Cette propriété est à vendre.
+renovate|rénover|cải tạo|They are renovating the lobby.|Ils rénovent le hall.
+construction|la construction|xây dựng|Construction begins in May.|La construction commence en mai.
+facility|l’installation (f.)|cơ sở, tiện ích|The facility is modern.|L’installation est moderne.
+utilities|les charges (f.)|điện, nước, ga|Utilities are included.|Les charges sont comprises.
+appliance|l’électroménager (m.)|đồ điện gia dụng|The appliance saves energy.|Cet électroménager économise l’énergie.
+furniture|les meubles (m.)|đồ nội thất|The furniture is new.|Les meubles sont neufs.
+entrance|l’entrée (f.)|lối vào|Use the main entrance.|Utilisez l’entrée principale.
+floor|l’étage (m.)|tầng|We are on the third floor.|Nous sommes au troisième étage.
+parking|le stationnement|chỗ đỗ xe|Parking is free.|Le stationnement est gratuit.
+vacant|vacant|còn trống|The office is vacant.|Le bureau est vacant.
+#Nhà hàng & sự kiện
+cuisine|la cuisine|ẩm thực|I enjoy local cuisine.|J’aime la cuisine locale.
+beverage|la boisson|đồ uống|Beverages are free.|Les boissons sont gratuites.
+cater|assurer le service traiteur|cung cấp tiệc|They cater large events.|Ils assurent le service traiteur des grands événements.
+chef|le chef cuisinier|bếp trưởng|The chef is famous.|Le chef cuisinier est célèbre.
+ingredient|l’ingrédient (m.)|nguyên liệu|We use fresh ingredients.|Nous utilisons des ingrédients frais.
+appetizer|l’entrée (f.)|món khai vị|Order an appetizer.|Commandez une entrée.
+waiter|le serveur|người phục vụ bàn|Ask the waiter.|Demandez au serveur.
+recipe|la recette|công thức nấu ăn|This recipe is easy.|Cette recette est facile.
+venue|le lieu|địa điểm tổ chức|The venue has changed.|Le lieu a changé.
+invitation|l’invitation (f.)|lời mời|Thank you for the invitation.|Merci pour l’invitation.
+host|accueillir|đăng cai, chủ trì|We will host the dinner.|Nous accueillerons le dîner.
+attendee|le participant|người tham dự|Attendees receive a badge.|Les participants reçoivent un badge.
+exhibition|l’exposition (f.)|triển lãm|The exhibition opens today.|L’exposition ouvre aujourd’hui.
+ceremony|la cérémonie|buổi lễ|The ceremony was short.|La cérémonie était courte.
+anniversary|l’anniversaire (m.)|lễ kỷ niệm|It is our tenth anniversary.|C’est notre dixième anniversaire.
+#Sức khỏe & bảo hiểm
+appointment|le rendez-vous|cuộc hẹn|I have an appointment.|J’ai un rendez-vous.
+prescription|l’ordonnance (f.)|đơn thuốc|You need a prescription.|Il vous faut une ordonnance.
+pharmacy|la pharmacie|hiệu thuốc|The pharmacy is open.|La pharmacie est ouverte.
+physician|le médecin|bác sĩ|See a physician.|Consultez un médecin.
+patient|le patient|bệnh nhân|The patient is waiting.|Le patient attend.
+insurance|l’assurance (f.)|bảo hiểm|Do you have insurance?|Avez-vous une assurance ?
+coverage|la couverture|phạm vi bảo hiểm|The coverage includes dental care.|La couverture comprend les soins dentaires.
+claim|la demande d’indemnisation|yêu cầu bồi thường|File a claim online.|Déposez une demande d’indemnisation en ligne.
+premium|la prime d’assurance|phí bảo hiểm|The premium went up.|La prime d’assurance a augmenté.
+symptom|le symptôme|triệu chứng|Describe your symptoms.|Décrivez vos symptômes.
+treatment|le traitement|điều trị|The treatment works well.|Le traitement fonctionne bien.
+clinic|la clinique|phòng khám|The clinic is nearby.|La clinique est tout près.
+allergy|l’allergie (f.)|dị ứng|I have a nut allergy.|J’ai une allergie aux noix.
+dentist|le dentiste|nha sĩ|The dentist is busy.|Le dentiste est occupé.
+checkup|le bilan de santé|khám sức khỏe|Get an annual checkup.|Faites un bilan de santé annuel.
+#Dịch vụ khách hàng
+exchange|échanger|đổi hàng|Can I exchange this shirt?|Puis-je échanger cette chemise ?
+cashier|le caissier|thu ngân|Pay the cashier.|Payez le caissier.
+checkout|la caisse|quầy thanh toán|The checkout is crowded.|Il y a du monde à la caisse.
+merchandise|la marchandise|hàng hóa|The merchandise is displayed here.|La marchandise est exposée ici.
+coupon|le coupon|phiếu giảm giá|Use this coupon.|Utilisez ce coupon.
+bargain|la bonne affaire|món hời|This is a real bargain.|C’est une vraie bonne affaire.
+available|disponible|có sẵn|The item is available now.|L’article est disponible maintenant.
+stock|approvisionner|trữ hàng|We stock many sizes.|Nous avons beaucoup de tailles en stock.
+voucher|le bon d’achat|phiếu mua hàng|She received a voucher.|Elle a reçu un bon d’achat.
+return|retourner|trả lại|Return it within 30 days.|Retournez-le sous 30 jours.
+replacement|le remplacement|sự thay thế|We will send a replacement.|Nous enverrons un produit de remplacement.
+satisfaction|la satisfaction|sự hài lòng|Your satisfaction is guaranteed.|Votre satisfaction est garantie.
+assist|aider|hỗ trợ|How may I assist you?|Comment puis-je vous aider ?
+apologize|s’excuser|xin lỗi|We apologize for the error.|Nous nous excusons pour l’erreur.
+queue|la file d’attente|hàng chờ|The queue is long.|La file d’attente est longue.
+#Giao thông
+traffic|la circulation|giao thông|Traffic is heavy.|La circulation est dense.
+highway|l’autoroute (f.)|đường cao tốc|The highway is closed.|L’autoroute est fermée.
+platform|le quai|sân ga|Wait on platform two.|Attendez au quai numéro deux.
+route|l’itinéraire (m.)|tuyến đường|Take another route.|Prenez un autre itinéraire.
+transfer|la correspondance|chuyển chuyến|I have a transfer in Tokyo.|J’ai une correspondance à Tokyo.
+gate|la porte d’embarquement|cổng ra máy bay|Go to gate five.|Allez à la porte d’embarquement cinq.
+runway|la piste|đường băng|The plane is on the runway.|L’avion est sur la piste.
+shuttle|la navette|xe đưa đón|A free shuttle is available.|Une navette gratuite est disponible.
+rental|la location|dịch vụ cho thuê|I need a car rental.|J’ai besoin d’une location de voiture.
+fuel|le carburant|nhiên liệu|Fuel prices are rising.|Le prix du carburant monte.
+bridge|le pont|cây cầu|Cross the bridge.|Traversez le pont.
+intersection|le carrefour|ngã tư|Turn left at the intersection.|Tournez à gauche au carrefour.
+pedestrian|le piéton|người đi bộ|Watch for pedestrians.|Attention aux piétons.
+crew|l’équipage (m.)|phi hành đoàn|The crew is ready.|L’équipage est prêt.
+cruise|la croisière|chuyến du thuyền|They booked a cruise.|Ils ont réservé une croisière.
+#Truyền thông & xuất bản
+publish|publier|xuất bản|They publish a monthly magazine.|Ils publient un magazine mensuel.
+editor|le rédacteur|biên tập viên|The editor checked it.|Le rédacteur l’a vérifié.
+article|l’article (m.)|bài báo|I read the article.|J’ai lu l’article.
+headline|le gros titre|tiêu đề báo|The headline is surprising.|Le gros titre est surprenant.
+subscription|l’abonnement (m.)|gói đăng ký|My subscription ends soon.|Mon abonnement se termine bientôt.
+broadcast|diffuser|phát sóng|The show is broadcast live.|L’émission est diffusée en direct.
+journalist|le journaliste|nhà báo|A journalist called us.|Un journaliste nous a appelés.
+newsletter|la lettre d’information|bản tin|Read our newsletter.|Lisez notre lettre d’information.
+brochure|la brochure|tập quảng cáo|Take a brochure.|Prenez une brochure.
+draft|le brouillon|bản nháp|This is only a draft.|Ce n’est qu’un brouillon.
+revise|réviser|chỉnh sửa|Please revise the report.|Veuillez réviser le rapport.
+author|l’auteur (m.)|tác giả|The author will sign books.|L’auteur dédicacera ses livres.
+issue|le numéro|số báo|The June issue is out.|Le numéro de juin est sorti.
+announcement|l’annonce (f.)|thông báo|Listen to this announcement.|Écoutez cette annonce.
+circulation|le tirage|lượng phát hành|The paper has a large circulation.|Le journal a un fort tirage.
+#Nghiên cứu & phát triển
+research|la recherche|nghiên cứu|The research takes time.|La recherche prend du temps.
+develop|développer|phát triển|We develop new products.|Nous développons de nouveaux produits.
+prototype|le prototype|mẫu thử đầu tiên|The prototype is ready.|Le prototype est prêt.
+analyze|analyser|phân tích|Analyze the figures.|Analysez les chiffres.
+result|le résultat|kết quả|The results are good.|Les résultats sont bons.
+data|les données (f.)|dữ liệu|We collect data.|Nous collectons des données.
+experiment|l’expérience scientifique (f.)|thí nghiệm|The experiment failed.|L’expérience scientifique a échoué.
+innovation|l’innovation (f.)|sự đổi mới|Innovation drives growth.|L’innovation stimule la croissance.
+patent|le brevet|bằng sáng chế|They hold the patent.|Ils détiennent le brevet.
+laboratory|le laboratoire|phòng thí nghiệm|She works in a laboratory.|Elle travaille dans un laboratoire.
+feature|la fonctionnalité|tính năng|This feature is new.|Cette fonctionnalité est nouvelle.
+test|tester|thử nghiệm|Test the system first.|Testez d’abord le système.
+improve|améliorer|cải thiện|We must improve quality.|Nous devons améliorer la qualité.
+approach|l’approche (f.)|cách tiếp cận|Try a different approach.|Essayez une autre approche.
+finding|la conclusion|phát hiện từ nghiên cứu|The findings were published.|Les conclusions ont été publiées.
+#Tính từ hay gặp
+mandatory|obligatoire|bắt buộc|Attendance is mandatory.|La présence est obligatoire.
+optional|facultatif|tùy chọn|Lunch is optional.|Le déjeuner est facultatif.
+eligible|admissible|đủ điều kiện|You are eligible for a bonus.|Vous êtes admissible à une prime.
+temporary|temporaire|tạm thời|It is a temporary job.|C’est un emploi temporaire.
+permanent|permanent|lâu dài, cố định|He wants a permanent position.|Il veut un poste permanent.
+urgent|urgent|khẩn cấp|This matter is urgent.|Cette affaire est urgente.
+accurate|exact|chính xác|The report is accurate.|Le rapport est exact.
+reliable|fiable|đáng tin cậy|We need a reliable supplier.|Il nous faut un fournisseur fiable.
+affordable|abordable|giá phải chăng|The price is affordable.|Le prix est abordable.
+confidential|confidentiel|bí mật|This file is confidential.|Ce fichier est confidentiel.
+annual|annuel|hàng năm|The annual meeting is in May.|La réunion annuelle est en mai.
+quarterly|trimestriel|hàng quý|Read the quarterly report.|Lisez le rapport trimestriel.
+prior|préalable|trước đó|No prior experience is needed.|Aucune expérience préalable n’est requise.
+additional|supplémentaire|bổ sung|There is an additional fee.|Il y a des frais supplémentaires.
+competitive|compétitif|cạnh tranh|We offer competitive prices.|Nous proposons des prix compétitifs.
+#Động từ hay gặp
+increase|augmenter|tăng|Sales increased last month.|Les ventes ont augmenté le mois dernier.
+decrease|diminuer|giảm|Costs will decrease.|Les coûts vont diminuer.
+exceed|dépasser|vượt quá|Do not exceed the limit.|Ne dépassez pas la limite.
+achieve|atteindre|đạt được|We achieved our goal.|Nous avons atteint notre objectif.
+require|exiger|yêu cầu|The job requires patience.|Ce travail exige de la patience.
+provide|fournir|cung cấp|We provide free parking.|Nous fournissons un parking gratuit.
+submit|soumettre|nộp|Submit the form today.|Soumettez le formulaire aujourd’hui.
+review|examiner|xem xét lại|Please review the contract.|Veuillez examiner le contrat.
+organize|organiser|tổ chức|She organized the event.|Elle a organisé l’événement.
+prepare|préparer|chuẩn bị|Prepare the presentation.|Préparez la présentation.
+reduce|réduire|cắt giảm|We need to reduce waste.|Nous devons réduire les déchets.
+maintain|maintenir|duy trì|Maintain a safe distance.|Maintenez une distance de sécurité.
+replace|remplacer|thay thế|Replace the battery.|Remplacez la pile.
+recommend|recommander|giới thiệu, khuyên dùng|I recommend this hotel.|Je recommande cet hôtel.
+complete|remplir|điền đầy đủ, hoàn thành|Complete this form.|Remplissez ce formulaire.
+#Trạng từ & từ nối
+promptly|rapidement|nhanh chóng, kịp thời|Please reply promptly.|Veuillez répondre rapidement.
+currently|actuellement|hiện tại|We are currently hiring.|Nous recrutons actuellement.
+recently|récemment|gần đây|He recently moved.|Il a récemment déménagé.
+approximately|environ|xấp xỉ|It takes approximately one hour.|Cela prend environ une heure.
+temporarily|temporairement|một cách tạm thời|The store is temporarily closed.|Le magasin est temporairement fermé.
+initially|au début|ban đầu|Initially, sales were low.|Au début, les ventes étaient faibles.
+eventually|finalement|cuối cùng|He eventually agreed.|Il a finalement accepté.
+significantly|considérablement|đáng kể|Prices rose significantly.|Les prix ont considérablement augmenté.
+accordingly|en conséquence|cho phù hợp|Plan accordingly.|Planifiez en conséquence.
+therefore|par conséquent|vì vậy|Therefore, we must wait.|Par conséquent, nous devons attendre.
+however|cependant|tuy nhiên|However, the price is high.|Cependant, le prix est élevé.
+although|bien que|mặc dù|Although it rained, we went.|Bien qu’il ait plu, nous y sommes allés.
+despite|malgré|bất chấp|Despite the delay, we arrived.|Malgré le retard, nous sommes arrivés.
+unless|à moins que|trừ khi|Stay unless he calls.|Restez, à moins qu’il n’appelle.
+meanwhile|pendant ce temps|trong khi đó|Meanwhile, please wait here.|Pendant ce temps, veuillez patienter ici.
+#Môi trường & cộng đồng
+environment|l’environnement (m.)|môi trường|Protect the environment.|Protégez l’environnement.
+recycle|recycler|tái chế|We recycle paper.|Nous recyclons le papier.
+energy|l’énergie (f.)|năng lượng|Save energy.|Économisez l’énergie.
+pollution|la pollution|ô nhiễm|Air pollution is a problem.|La pollution de l’air est un problème.
+waste|les déchets (m.)|chất thải|Sort your waste.|Triez vos déchets.
+sustainable|durable|bền vững|We use sustainable materials.|Nous utilisons des matériaux durables.
+donate|faire un don|quyên góp|You can donate online.|Vous pouvez faire un don en ligne.
+volunteer|le bénévole|tình nguyện viên|We need volunteers.|Nous avons besoin de bénévoles.
+charity|l’association caritative (f.)|tổ chức từ thiện|She works for a charity.|Elle travaille pour une association caritative.
+community|la communauté|cộng đồng|The library serves the community.|La bibliothèque est au service de la communauté.
+resident|le résident|cư dân|Residents may park here.|Les résidents peuvent se garer ici.
+council|le conseil municipal|hội đồng thành phố|The council meets on Monday.|Le conseil municipal se réunit lundi.
+weather|la météo|thời tiết|The weather is nice.|La météo est belle.
+forecast|la prévision|dự báo|The forecast predicts rain.|Les prévisions annoncent de la pluie.
+conserve|préserver|bảo tồn, tiết kiệm|Please conserve water.|Veuillez préserver l’eau.
+#Nhân sự nâng cao
+staff|le personnel|toàn bộ nhân viên|Our staff is friendly.|Notre personnel est aimable.
+personnel|l’effectif (m.)|nhân sự|Personnel files are private.|Les dossiers de l’effectif sont privés.
+orientation|l’intégration (f.)|định hướng nhân viên mới|Orientation is on Monday.|L’intégration a lieu lundi.
+mentor|le mentor|người hướng dẫn|She is my mentor.|Elle est mon mentor.
+payroll|la paie|bảng lương|He manages payroll.|Il gère la paie.
+bonus|la prime|tiền thưởng|We got a bonus.|Nous avons reçu une prime.
+pension|la retraite|lương hưu|He receives a pension.|Il touche une retraite.
+leave|le congé|nghỉ phép|She is on leave.|Elle est en congé.
+absence|l’absence (f.)|sự vắng mặt|Explain your absence.|Expliquez votre absence.
+opening|le poste vacant|vị trí trống|We have two openings.|Nous avons deux postes vacants.
+reference|la recommandation|thư giới thiệu|I need a reference.|J’ai besoin d’une recommandation.
+appoint|nommer|bổ nhiệm|They appointed a director.|Ils ont nommé un directeur.
+dismiss|licencier|sa thải|The firm dismissed him.|L’entreprise l’a licencié.
+relocate|déménager|chuyển địa điểm|We will relocate soon.|Nous allons bientôt déménager.
+workforce|la main-d’œuvre|lực lượng lao động|The workforce is young.|La main-d’œuvre est jeune.
+probation|la période d’essai|thử việc|I am on probation.|Je suis en période d’essai.
+incentive|l’incitation (f.)|khoản khuyến khích|Bonuses are an incentive.|Les primes sont une incitation.
+#Tài chính nâng cao
+asset|l’actif (m.)|tài sản|It is a valuable asset.|C’est un actif précieux.
+debt|la dette|nợ|They paid the debt.|Ils ont payé la dette.
+income|le revenu|thu nhập|Her income increased.|Son revenu a augmenté.
+share|l’action (f.)|cổ phiếu|I bought ten shares.|J’ai acheté dix actions.
+shareholder|l’actionnaire (m.)|cổ đông|Shareholders will vote.|Les actionnaires voteront.
+dividend|le dividende|cổ tức|The dividend is paid yearly.|Le dividende est versé chaque année.
+currency|la devise|tiền tệ|Which currency do you use?|Quelle devise utilisez-vous ?
+inflation|l’inflation (f.)|lạm phát|Inflation is high.|L’inflation est forte.
+mortgage|le prêt immobilier|vay thế chấp mua nhà|They have a mortgage.|Ils ont un prêt immobilier.
+installment|la mensualité|tiền trả góp|Pay in monthly installments.|Payez par mensualités.
+overdue|en retard|quá hạn|Your payment is overdue.|Votre paiement est en retard.
+payment|le paiement|khoản thanh toán|We received your payment.|Nous avons reçu votre paiement.
+quote|le devis|báo giá|Send me a quote.|Envoyez-moi un devis.
+cost|le coût|chi phí|The cost is reasonable.|Le coût est raisonnable.
+fund|le fonds|quỹ|They created a fund.|Ils ont créé un fonds.
+accountant|le comptable|kế toán viên|Ask our accountant.|Demandez à notre comptable.
+financial|financier|thuộc tài chính|Read the financial report.|Lisez le rapport financier.
+#Thương mại
+sales|les ventes (f.)|doanh số bán hàng|Sales are strong.|Les ventes sont bonnes.
+client|le client professionnel|khách hàng dịch vụ|I am meeting a client.|Je rencontre un client.
+deal|le marché conclu|thương vụ|We closed the deal.|Nous avons conclu le marché.
+bid|l’appel d’offres (m.)|giá thầu|We submitted a bid.|Nous avons répondu à l’appel d’offres.
+supply|l’approvisionnement (m.)|nguồn cung|The supply is limited.|L’approvisionnement est limité.
+export|exporter|xuất khẩu|We export coffee.|Nous exportons du café.
+import|importer|nhập khẩu|They import machines.|Ils importent des machines.
+trade|le commerce|thương mại|Trade is growing.|Le commerce se développe.
+vendor|le vendeur|người bán, nhà cung ứng|Contact the vendor.|Contactez le vendeur.
+distributor|le distributeur|nhà phân phối|We need a distributor.|Il nous faut un distributeur.
+catalog|le catalogue|danh mục sản phẩm|See our catalog.|Consultez notre catalogue.
+display|exposer|trưng bày|They display new models.|Ils exposent de nouveaux modèles.
+showroom|la salle d’exposition|phòng trưng bày|Visit our showroom.|Visitez notre salle d’exposition.
+bulk|en gros|số lượng lớn|We buy in bulk.|Nous achetons en gros.
+rebate|la ristourne|hoàn tiền một phần|There is a rebate.|Il y a une ristourne.
+loyalty|la fidélité|lòng trung thành|Join our loyalty program.|Rejoignez notre programme de fidélité.
+consumer|le consommateur|người tiêu dùng|Consumers want quality.|Les consommateurs veulent de la qualité.
+#Đồ văn phòng
+desk|le bureau|bàn làm việc|It is on my desk.|C’est sur mon bureau.
+cabinet|l’armoire (f.)|tủ hồ sơ|Lock the cabinet.|Fermez l’armoire à clé.
+photocopier|la photocopieuse|máy photocopy|The photocopier is jammed.|La photocopieuse est bloquée.
+binder|le classeur|bìa hồ sơ|Open the blue binder.|Ouvrez le classeur bleu.
+stapler|l’agrafeuse (f.)|cái dập ghim|Borrow my stapler.|Prenez mon agrafeuse.
+envelope|l’enveloppe (f.)|phong bì|Seal the envelope.|Fermez l’enveloppe.
+memo|la note de service|thông báo nội bộ|Read the memo.|Lisez la note de service.
+bulletin|le bulletin|bản tin ngắn|Check the bulletin board.|Regardez le bulletin affiché.
+badge|le badge|thẻ nhân viên|Wear your badge.|Portez votre badge.
+password|le mot de passe|mật khẩu|Change your password.|Changez votre mot de passe.
+screen|l’écran (m.)|màn hình|The screen is black.|L’écran est noir.
+keyboard|le clavier|bàn phím|I need a keyboard.|J’ai besoin d’un clavier.
+cable|le câble|dây cáp|Plug in the cable.|Branchez le câble.
+projector|le projecteur|máy chiếu|Turn on the projector.|Allumez le projecteur.
+whiteboard|le tableau blanc|bảng trắng|Write on the whiteboard.|Écrivez sur le tableau blanc.
+cubicle|le box de travail|ô làm việc|This is my cubicle.|Voici mon box de travail.
+reception|l’accueil (m.)|quầy lễ tân|Wait at reception.|Attendez à l’accueil.
+#Công ty & chiến lược
+corporation|la société|tập đoàn|He works for a corporation.|Il travaille pour une société.
+firm|le cabinet|hãng, công ty|She joined a law firm.|Elle a rejoint un cabinet d’avocats.
+enterprise|l’entreprise (f.)|doanh nghiệp|It is a small enterprise.|C’est une petite entreprise.
+founder|le fondateur|người sáng lập|Meet the founder.|Voici le fondateur.
+board|le conseil d’administration|hội đồng quản trị|The board meets today.|Le conseil d’administration se réunit aujourd’hui.
+chairperson|le président de séance|chủ tịa|The chairperson spoke first.|Le président de séance a parlé en premier.
+partnership|le partenariat|quan hệ đối tác|We signed a partnership.|Nous avons signé un partenariat.
+subsidiary|la filiale|công ty con|It has a subsidiary abroad.|Elle a une filiale à l’étranger.
+acquisition|l’acquisition (f.)|thương vụ mua lại|The acquisition is complete.|L’acquisition est terminée.
+growth|la croissance|tăng trưởng|Growth is steady.|La croissance est régulière.
+goal|le but|mục đích|Our goal is simple.|Notre but est simple.
+priority|la priorité|ưu tiên|Safety is our priority.|La sécurité est notre priorité.
+procedure|la procédure|thủ tục, quy trình|Follow the procedure.|Suivez la procédure.
+guideline|la directive|hướng dẫn chung|Read the guidelines.|Lisez les directives.
+initiative|l’initiative (f.)|sáng kiến|It is a new initiative.|C’est une nouvelle initiative.
+productivity|la productivité|năng suất|Productivity has improved.|La productivité s’est améliorée.
+milestone|le jalon|cột mốc|We reached a milestone.|Nous avons franchi un jalon.
+#Công trình & nhà ở
+architect|l’architecte (m.)|kiến trúc sư|The architect is here.|L’architecte est là.
+blueprint|le plan d’architecte|bản vẽ thiết kế|Check the blueprint.|Vérifiez le plan d’architecte.
+contractor|l’entrepreneur (m.)|nhà thầu|We hired a contractor.|Nous avons engagé un entrepreneur.
+plumber|le plombier|thợ sửa ống nước|Call a plumber.|Appelez un plombier.
+electrician|l’électricien (m.)|thợ điện|The electrician arrived.|L’électricien est arrivé.
+leak|la fuite|chỗ rò rỉ|There is a leak.|Il y a une fuite.
+pipe|le tuyau|đường ống|The pipe is broken.|Le tuyau est cassé.
+paint|peindre|sơn|They painted the walls.|Ils ont peint les murs.
+roof|le toit|mái nhà|The roof needs repairs.|Le toit a besoin de réparations.
+ceiling|le plafond|trần nhà|The ceiling is high.|Le plafond est haut.
+stairs|l’escalier (m.)|cầu thang|Take the stairs.|Prenez l’escalier.
+elevator|l’ascenseur (m.)|thang máy|The elevator is out of order.|L’ascenseur est en panne.
+hallway|le couloir|hành lang|Wait in the hallway.|Attendez dans le couloir.
+basement|le sous-sol|tầng hầm|It is in the basement.|C’est au sous-sol.
+garage|le garage|nhà xe|The garage is full.|Le garage est plein.
+yard|la cour|sân|Children play in the yard.|Les enfants jouent dans la cour.
+neighborhood|le quartier|khu phố|The neighborhood is quiet.|Le quartier est calme.
+#Tham quan & giải trí
+tourist|le touriste|khách du lịch|Tourists love this town.|Les touristes adorent cette ville.
+tour|la visite guidée|chuyến tham quan|The tour starts at ten.|La visite guidée commence à dix heures.
+guide|le guide|hướng dẫn viên|Our guide speaks English.|Notre guide parle anglais.
+museum|le musée|bảo tàng|The museum is closed.|Le musée est fermé.
+gallery|la galerie|phòng tranh|The gallery is small.|La galerie est petite.
+souvenir|le souvenir|quà lưu niệm|I bought a souvenir.|J’ai acheté un souvenir.
+admission|l’entrée payante (f.)|vé vào cửa|Admission is free today.|L’entrée est gratuite aujourd’hui.
+ticket|le billet|vé|Show your ticket.|Montrez votre billet.
+concert|le concert|buổi hòa nhạc|The concert is sold out.|Le concert est complet.
+audience|le public|khán giả|The audience applauded.|Le public a applaudi.
+sightseeing|le tourisme|ngắm cảnh|We went sightseeing.|Nous avons fait du tourisme.
+suite|la suite|phòng hạng sang|They booked a suite.|Ils ont réservé une suite.
+lobby|le hall|sảnh|Meet me in the lobby.|Retrouvez-moi dans le hall.
+concierge|le concierge|nhân viên hỗ trợ khách|Ask the concierge.|Demandez au concierge.
+excursion|l’excursion (f.)|chuyến đi chơi ngắn|The excursion lasts a day.|L’excursion dure une journée.
+resort|le complexe touristique|khu nghỉ dưỡng|The resort is new.|Le complexe touristique est neuf.
+visa|le visa|thị thực|Do I need a visa?|Ai-je besoin d’un visa ?
+#Động từ mở rộng
+accept|accepter|chấp nhận|We accept credit cards.|Nous acceptons les cartes de crédit.
+refuse|refuser|từ chối|He refused the offer.|Il a refusé l’offre.
+request|demander|đề nghị|I requested a copy.|J’ai demandé une copie.
+suggest|suggérer|gợi ý|I suggest a break.|Je suggère une pause.
+allow|permettre|cho phép|Smoking is not allowed.|Il n’est pas permis de fumer.
+prevent|empêcher|ngăn ngừa|This prevents errors.|Cela empêche les erreurs.
+enclose|joindre au pli|gửi kèm|I enclose a check.|Je joins un chèque au pli.
+indicate|indiquer|chỉ ra|The sign indicates the exit.|Le panneau indique la sortie.
+ensure|garantir|đảm bảo|We ensure good quality.|Nous garantissons la qualité.
+obtain|obtenir|có được|Obtain a permit first.|Obtenez d’abord un permis.
+distribute|distribuer|phân phát|Distribute the handouts.|Distribuez les documents.
+calculate|calculer|tính toán|Calculate the total.|Calculez le total.
+compare|comparer|so sánh|Compare the prices.|Comparez les prix.
+consider|envisager|cân nhắc|We are considering it.|Nous l’envisageons.
+decide|décider|quyết định|You must decide today.|Vous devez décider aujourd’hui.
+explain|expliquer|giải thích|Please explain the rule.|Veuillez expliquer la règle.
+join|rejoindre|tham gia|Join our team.|Rejoignez notre équipe.
+#Tính từ mở rộng
+essential|essentiel|thiết yếu|Water is essential.|L’eau est essentielle.
+appropriate|approprié|phù hợp|Wear appropriate clothes.|Portez une tenue appropriée.
+convenient|pratique|thuận tiện|The location is convenient.|L’emplacement est pratique.
+previous|précédent|trước đây|Check the previous page.|Voyez la page précédente.
+upcoming|prochain|sắp tới|Note the upcoming event.|Notez le prochain événement.
+recent|récent|mới đây|This is a recent photo.|C’est une photo récente.
+significant|important|đáng chú ý|It is a significant change.|C’est un changement important.
+various|divers|nhiều loại khác nhau|We offer various services.|Nous proposons divers services.
+complimentary|offert|miễn phí (tặng kèm)|Breakfast is complimentary.|Le petit-déjeuner est offert.
+damaged|endommagé|bị hư hỏng|The box is damaged.|La boîte est endommagée.
+responsible|responsable|chịu trách nhiệm|Who is responsible?|Qui est responsable ?
+familiar|familier|quen thuộc|The name sounds familiar.|Ce nom m’est familier.
+successful|réussi|thành công|The event was successful.|L’événement était réussi.
+flexible|flexible|linh hoạt|My hours are flexible.|Mes horaires sont flexibles.
+crucial|crucial|cực kỳ quan trọng|Timing is crucial.|Le moment est crucial.
+detailed|détaillé|chi tiết|Send a detailed report.|Envoyez un rapport détaillé.
+current|actuel|hiện hành|This is the current price.|Voici le prix actuel.
+#Thời gian & số lượng
+quarter|le trimestre|quý|Sales rose this quarter.|Les ventes ont monté ce trimestre.
+fiscal|fiscal|thuộc tài khóa|The fiscal year ends in June.|L’année fiscale se termine en juin.
+decade|la décennie|thập kỷ|It took a decade.|Cela a pris une décennie.
+weekly|hebdomadaire|hàng tuần|We have a weekly meeting.|Nous avons une réunion hebdomadaire.
+monthly|mensuel|hàng tháng|Read the monthly report.|Lisez le rapport mensuel.
+duration|la durée|thời lượng|Check the duration.|Vérifiez la durée.
+period|la période|giai đoạn|This is a busy period.|C’est une période chargée.
+extend|prolonger|gia hạn thêm|They extended the offer.|Ils ont prolongé l’offre.
+advance|l’avance (f.)|trước, sớm|Book in advance.|Réservez à l’avance.
+amount|le montant|số tiền|Enter the amount.|Saisissez le montant.
+quantity|la quantité|số lượng|Choose the quantity.|Choisissez la quantité.
+average|la moyenne|trung bình|The average is high.|La moyenne est élevée.
+total|le total|tổng cộng|The total is fifty dollars.|Le total est de cinquante dollars.
+percentage|le pourcentage|tỷ lệ phần trăm|What percentage is it?|Quel est le pourcentage ?
+double|doubler|tăng gấp đôi|Profits may double.|Les bénéfices pourraient doubler.
+maximum|le maximum|tối đa|The maximum is ten.|Le maximum est de dix.
+minimum|le minimum|tối thiểu|Order a minimum of five.|Commandez un minimum de cinq.`;
+let t2;MORE.split('\n').forEach(l=>{if(l[0]=='#')return t2=l.slice(1);const[en,fr,vi,ex,fex]=l.split('|');W.push({id:en,en,fr,vi,ex,fex,topic:t2,box:0,due:0})});
+let view='learn',cur,last,open=false,quiz,ready=false,col=null,local=false,q={};
+const box=w=>w.box||0,due=w=>w.due||0,pool=()=>W;
+const note=t=>$('#note').textContent=t;
+function merge(id,d){const w=W.find(x=>x.id===id);if(w)Object.assign(w,d);else if(d.custom)W.push({...d,id,topic:'Từ của tôi'})}
+function save(w,del){
+ if(local){try{const s=JSON.parse(localStorage.getItem('toeic')||'{}');if(del)delete s[w.id];else s[w.id]=data(w);localStorage.setItem('toeic',JSON.stringify(s))}catch{note('Chưa lưu được trên máy này.')}}
+ if(col){const c=col,d=data(w);q[w.id]=(q[w.id]||Promise.resolve()).then(()=>del?c.doc(w.id).delete():c.doc(w.id).set(d)).catch(()=>note('Chưa lưu được thay đổi vừa rồi.'))}
+}
+function data(w){const d={box:box(w),due:due(w)};if(w.custom){d.custom=true;F.forEach(k=>d[k]=w[k]||'')}return d}
+function grade(w,ok){w.box=ok?Math.min(box(w)+1,5):1;w.due=ok?Date.now()+I[w.box]*864e5:0;save(w)}
+const any=a=>a[Math.random()*a.length|0];
+function pick(){let d=pool().filter(w=>due(w)<=Date.now());if(d.length>1)d=d.filter(w=>w!==last);const r=d.filter(box);cur=any(r.length?r:d);open=false}
+function newQuiz(){const P=pool(),d=P.filter(w=>due(w)<=Date.now()&&w!==last),w=any(d.length?d:P);const o=[w,...W.filter(x=>x.vi!==w.vi).sort(()=>Math.random()-.5).slice(0,3)];quiz={w,o:o.sort(()=>Math.random()-.5),a:null}}
+function say(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace('le/la','le'));u.lang=l==='fr'?'fr-FR':'en-US';u.rate=.9;speechSynthesis.speak(u)}catch{}}
+const spk=(w,l)=>`<p><button data-say="${esc(w[l])}" data-sl="${l}">Nghe phát âm</button></p>`;
+const both=w=>`<div class="two">${['en','fr'].map(l=>`<div lang="${l}"><b class="mut">${l==='en'?'English':'Français'}</b><p class="w2">${esc(w[l]||'—')}</p>${w[l]?spk(w,l):''}<p>${esc(w[l==='en'?'ex':'fex']||'')}</p></div>`).join('')}</div>`;
+function render(){
+ const P=pool(),known=P.filter(w=>box(w)>=3).length,n=P.filter(w=>due(w)<=Date.now()).length;
+ $('#stat').textContent=`Đã thuộc ${known}/${P.length} từ, còn ${n} từ cần ôn.`;
+ $('#dots').innerHTML=P.filter(box).map(w=>`<i class="${box(w)>=3?'b':box(w)?'a':''}"></i>`).join('');
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+ const V=$('#view'),off=ready?'':'disabled';
+ if(view==='learn'){
+  if(!cur||due(cur)>Date.now())pick();
+  V.innerHTML=!cur?'<div class="card"><p class="word">Xong rồi!</p><p>Bạn đã ôn hết từ đến hạn. Thêm từ mới ở Kho từ hoặc làm trắc nghiệm.</p></div>':
+  `<div class="card"><p class="mut">${esc(cur.topic)}</p>${both(cur)}${open?`<p class="vi">${esc(cur.vi)}</p>`:'<p class="mut">Đọc hai ví dụ, đoán nghĩa rồi lật thẻ.</p>'}</div><div class="row">${open?`<button data-g="0" ${off}>Chưa nhớ</button><button data-g="1" ${off}>Đã nhớ</button>`:'<button data-flip>Lật thẻ</button>'}</div>`;
+ }else if(view==='quiz'){
+  if(!quiz)newQuiz();const{w,o,a}=quiz;
+  V.innerHTML=`<div class="card">${both(w)}${o.map((x,i)=>`<button class="opt ${a===null?'':x===w?'ok':i===a?'no':''}" data-o="${i}" ${off}><b>${'ABCD'[i]}</b>${esc(x.vi)}</button>`).join('')}${a===null?'':`<p>${o[a]===w?'Đúng rồi!':'Chưa đúng, từ này sẽ quay lại.'}</p>`}</div><div class="row"><button data-next>Câu tiếp theo</button></div>`;
+ }else{
+  V.innerHTML=`<div>${[['en','Từ tiếng Anh'],['fr','Từ tiếng Pháp'],['vi','Nghĩa tiếng Việt'],['ex','Ví dụ tiếng Anh'],['fex','Ví dụ tiếng Pháp']].map(([k,p])=>`<input id="n_${k}" placeholder="${p}" aria-label="${p}">`).join('')}<div class="row"><button data-add ${off}>Thêm từ</button></div></div>`+`<table><tr><th>English</th><th>Français</th><th>Tiếng Việt</th></tr>${[...W].reverse().map(w=>`<tr><td lang="en">${esc(w.en)}</td><td lang="fr">${esc(w.fr)}</td><td>${esc(w.vi)}${w.custom?` <button data-del="${esc(w.id)}">Xóa</button>`:''}</td></tr>`).join('')}</table>`;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say)return say(d.say,d.sl);
+ if(d.v)view=d.v;
+ else if('flip'in d)open=true;
+ else if(d.g){grade(cur,d.g==='1');last=cur;cur=null}
+ else if(d.o){if(quiz.a!==null)return;quiz.a=+d.o;const w=quiz.w,ok=quiz.o[quiz.a]===w;if(!ok||due(w)<=Date.now())grade(w,ok);last=w}
+ else if('next'in d)quiz=null;
+ else if('add'in d){const w={id:'c'+Date.now(),custom:true,box:0,due:0,pos:'',topic:'Từ của tôi'};['en','fr','vi','ex','fex'].forEach(k=>w[k]=$('#n_'+k).value.trim());if(!w.vi||!(w.en||w.fr))return note('Hãy nhập nghĩa tiếng Việt và từ tiếng Anh hoặc tiếng Pháp.');W.push(w);save(w);note('Đã thêm “'+(w.en||w.fr)+'”.')}
+ else if(d.del){if(b.textContent==='Xóa')return b.textContent='Bấm lần nữa để xóa';const w=W.find(x=>x.id===d.del);W.splice(W.indexOf(w),1);if(cur===w)cur=null;quiz=null;save(w,true)}
+ render()});
+(async()=>{
+ render();
+ const t=setTimeout(()=>{ready=true;note('Tải quá lâu. Tiến độ lúc này chưa được lưu.');render()},10000);
+ try{
+  const c=window.claude,db=c&&await c.use('db'),user=c&&await c.use('user');
+  if(db&&user){const ref=db.collection('data/users/'+await user.id());(await ref.get()).docs.forEach(s=>merge(s.id,s.data()));col=ref;note('Tiến độ được lưu vào tài khoản của bạn.')}
+  else{local=true;try{Object.entries(JSON.parse(localStorage.getItem('toeic')||'{}')).forEach(([k,v])=>merge(k,v))}catch{}note('Tiến độ được lưu trên trình duyệt này.')}
+ }catch{note('Không tải được tiến độ. Lần này sẽ không lưu, hãy mở lại sau.')}
+ clearTimeout(t);ready=true;cur=quiz=null;render();
+})();
+</script>
+</body>
+</html>
